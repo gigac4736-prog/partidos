@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --paper-bg: #fdfcfb;
+            --paper-bg: #fefdfb;
             --ink-black: #0f172a;
             --bng-green: #064e3b;
             --critical-red: #7f1d1d;
@@ -21,15 +21,14 @@
             background-color: var(--paper-bg); 
             color: var(--ink-black); 
             line-height: 1.8;
-            selection-background-color: #d1fae5;
         }
-        h1, h2, h3, .serif-quote { font-family: 'Playfair Display', serif; }
+        h1, h2, h3, h4, .serif-quote { font-family: 'Playfair Display', serif; }
         .sans { font-family: 'Inter', sans-serif; }
         
         .dropcap::first-letter {
             float: left;
-            font-size: 6rem;
-            line-height: 4.8rem;
+            font-size: 5.5rem;
+            line-height: 4.5rem;
             padding-right: 0.8rem;
             padding-top: 0.5rem;
             font-weight: 900;
@@ -40,287 +39,402 @@
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
             pointer-events: none;
-            opacity: 0.03;
+            opacity: 0.04;
             background-image: url('https://www.transparenttextures.com/patterns/natural-paper.png');
             z-index: 100;
         }
 
         .critical-gradient {
-            background: linear-gradient(135deg, #1a1a1a 0%, #450a0a 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
         }
 
-        .side-note {
-            border-left: 2px solid var(--bng-green);
-            padding-left: 1.5rem;
-            font-style: italic;
-            color: #4b5563;
+        .moment-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        .moment-card:hover {
+            transform: translateX(10px);
+            border-left-color: var(--bng-green);
+            background: #f8fafc;
         }
 
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(30px); }
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .animate-slide { animation: slideUp 1s ease-out forwards; }
+        .animate-fade { animation: fadeIn 0.8s ease-out forwards; }
     </style>
 </head>
-<body>
+<body class="antialiased">
     <div class="texture-overlay"></div>
 
-    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-zinc-100">
+    <!-- Navegación -->
+    <nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-zinc-200">
         <div class="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
-            <span class="sans font-black text-xl tracking-tighter uppercase italic">The BNG Analysis.</span>
-            <div class="hidden md:flex gap-8 text-[10px] font-bold uppercase tracking-[0.3em] text-zinc-500">
-                <a href="#historia" class="hover:text-emerald-800 transition">Génesis</a>
-                <a href="#ideologia" class="hover:text-emerald-800 transition">Ideario</a>
-                <a href="#poder" class="hover:text-emerald-800 transition">El Aparato</a>
-                <a href="#critica" class="text-red-800 hover:scale-105 transition">Sombras Críticas</a>
+            <span class="sans font-black text-xl tracking-tighter uppercase italic text-emerald-900">BNG Dossier.</span>
+            <div class="hidden md:flex gap-6 text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">
+                <a href="#intro" class="hover:text-emerald-800 transition">Inicio</a>
+                <a href="#historia" class="hover:text-emerald-800 transition">Historia Expandida</a>
+                <a href="#personajes" class="hover:text-emerald-800 transition">Líderes Clave</a>
+                <a href="#debates" class="hover:text-emerald-800 transition">Ideario y Tensión</a>
+                <a href="#momentos" class="hover:text-emerald-800 transition">Luces y Sombras</a>
+                <a href="#conclusion" class="hover:text-emerald-800 transition">Veredicto</a>
             </div>
         </div>
     </nav>
 
-    <header class="pt-32 pb-20 border-b border-zinc-200">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="flex items-center gap-4 mb-6">
-                <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest sans">Ensayo Político 2024</span>
-                <span class="text-zinc-400 text-xs">Lectura estimada: 18 min</span>
+    <!-- Hero -->
+    <header id="intro" class="pt-36 pb-24 border-b border-zinc-200 bg-gradient-to-b from-zinc-50 to-transparent">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <div class="flex justify-center items-center gap-4 mb-6">
+                <span class="bg-emerald-100 text-emerald-850 px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest sans">Ensayo de Investigación Académica</span>
             </div>
-            <h1 class="text-6xl md:text-8xl font-black mb-8 leading-tight tracking-tighter text-zinc-900 animate-slide">
-                Galicia: El puño que aprendió a <span class="italic text-emerald-900">sonreír.</span>
+            <h1 class="text-5xl md:text-7xl font-black mb-8 leading-tight tracking-tighter text-zinc-900">
+                La Reinvención del <span class="italic text-emerald-800 underline decoration-zinc-300">Nacionalismo Gallego.</span>
             </h1>
-            <p class="text-2xl md:text-3xl text-zinc-600 leading-relaxed max-w-3xl mb-12 italic">
-                "Desde la clandestinidad marxista hasta la hegemonía urbana: la metamorfosis del BNG es el estudio de caso más fascinante de la política española contemporánea."
+            <p class="text-xl md:text-2xl text-zinc-650 leading-relaxed max-w-4xl mx-auto italic font-light">
+                Un análisis exhaustivo del Bloque Nacionalista Galego: desde la resistencia clandestina de la Guerra Fría y el trauma de Amio, hasta la conquista del voto urbano moderno.
             </p>
-            <div class="flex items-center gap-4 border-t border-zinc-100 pt-8">
-                <div class="w-12 h-12 bg-zinc-900 rounded-full flex items-center justify-center text-white font-bold sans text-xs">AN</div>
-                <div class="text-xs uppercase tracking-widest sans">
-                    <p class="font-bold"></p>
-                    <p class="text-zinc-400">Investigación Sociopolítica</p>
-                </div>
-            </div>
         </div>
     </header>
 
     <main class="max-w-7xl mx-auto px-6 py-20">
         
-        <div class="grid lg:grid-cols-12 gap-16 mb-32">
-            <div class="lg:col-span-8">
-                <section id="historia">
-                    <h2 class="sans text-xs font-bold uppercase tracking-[0.5em] text-emerald-700 mb-8">Capítulo I: Del Monte a las Instituciones</h2>
-                    <p class="dropcap text-xl mb-8 text-zinc-800 text-justify">
-                        El BNG no nació para ganar elecciones, nació para resistir. Su origen se remonta a los estertores del franquismo, donde la <strong>Unión do Povo Galego (UPG)</strong>, un partido de cuadros marxista-leninista, estableció la tesis de la "colonia": Galicia como un territorio explotado por el centralismo madrileño. En 1982, en el frontón de Riazor, esta resistencia se articuló como un "frente", una amalgama de sensibilidades que iban desde el comunismo ortodoxo hasta el socialismo democrático.
+        <!-- Historia Completa -->
+        <section id="historia" class="mb-32">
+            <h2 class="sans text-xs font-bold uppercase tracking-[0.5em] text-emerald-700 mb-12">Capítulo I: Génesis, Resistencia y Evolución Histórica</h2>
+            
+            <div class="grid lg:grid-cols-12 gap-16">
+                <div class="lg:col-span-8 space-y-8 text-lg text-zinc-800 text-justify">
+                    <p class="dropcap">
+                        El nacimiento ideológico del nacionalismo gallego de izquierdas contemporáneo no puede entenderse sin remontarse a la fundación clandestina de la <strong>Unión do Povo Galego (UPG)</strong> en 1964. Bajo la dictadura franquista, un núcleo de intelectuales y activistas fuertemente influenciados por los procesos de descolonización del Tercer Mundo y el marxismo-leninismo europeo formuló la audaz hipótesis de la <strong>"colonia interior"</strong>. Sostenían que Galicia no era simplemente una región periférica de España, sino un territorio económicamente explotado, desprovisto de centros de decisión propios y sometido a una asimilación lingüística y cultural sistemática. Esta formulación teórica inicial, defendida con vehemencia por figuras como Bautista Álvarez, dotaría al movimiento de una rigidez dogmática y un fervor militante casi religioso que marcarían su trayectoria durante décadas.
                     </p>
-                    <p class="text-xl mb-8 text-zinc-800 text-justify">
-                        La figura de <strong>Xosé Manuel Beiras</strong> transformó el movimiento. Beiras no era un político, era un profeta laico. Su entrada en el Parlamento de Galicia en los 90, golpeando su escaño con un zapato o citando a los clásicos, dotó al nacionalismo de una intelectualidad que rompió el cerco del mundo rural. El BNG pasó de ser el partido de las barricadas al partido de la alternativa, logrando en 1997 el primer <em>sorpasso</em> al PSOE, un terremoto que Manuel Fraga observó con una mezcla de respeto y pavor.
+                    
+                    <p>
+                        Tras la muerte de Franco y la llegada de la Transición democrática, el nacionalismo gallego se fragmentó en una sopa de letras de partidos y colectivos. La decepción histórica con el Estatuto de Autonomía de 1981 (considerado por los nacionalistas como insuficiente e inferior al de Cataluña o el País Vasco) actuó como catalizador de unidad. En septiembre de 1982, la histórica <strong>Asamblea de Riazor</strong> (A Coruña) vio nacer al <strong>Bloque Nacionalista Galego (BNG)</strong>. Concebido originalmente no como un partido político tradicional unificado, sino como un <strong>"frente de partidos"</strong>, el Bloque nació con la intención de cobijar bajo sus siglas desde el comunismo ortodoxo de la UPG hasta el socialismo democrático y corrientes de carácter socialdemócrata o ecologista. Esta estructura de frente garantizaba la pluralidad, pero sembró las semillas de futuras y dolorosas luchas internas de poder por el control del aparato.
                     </p>
-                    <div class="my-12 p-10 bg-zinc-50 rounded-3xl border border-zinc-100 italic text-2xl text-zinc-700 relative">
-                        <span class="absolute top-4 left-4 text-6xl text-zinc-200 font-serif">“</span>
-                        La historia del Bloque es la historia de una tensión constante entre la pureza del ideólogo y el pragmatismo del gestor. Una cuerda que se rompió en 2012 y que casi acaba con todo.
+
+                    <div class="p-8 bg-zinc-50 border-l-4 border-emerald-850 rounded-r-3xl my-8">
+                        <h4 class="font-bold text-xl text-emerald-900 mb-3">La Tesis de la Colonia Interior</h4>
+                        <p class="text-sm text-zinc-600 leading-relaxed">
+                            Formulada formalmente por economistas e intelectuales del nacionalismo en los años 60 y 70, la teoría argumentaba que Galicia exportaba masivamente materias primas baratas (electricidad, madera, minerales, mano de obra emigrante) mientras importaba bienes manufacturados de alto valor añadido. Este desequilibrio estructural de la balanza comercial y de capitales explicaba, según su tesis, el atraso económico relativo del territorio gallego.
+                        </p>
                     </div>
-                    <p class="text-xl mb-8 text-zinc-800 text-justify">
-                        Tras el "Bipartito" (2005-2009), donde probaron el sabor agridulce de la gestión real, el partido colapsó. La <strong>Asamblea de Amio en 2012</strong> fue una carnicería ideológica. Los sectores renovadores, hartos del control férreo de la UPG, abandonaron el barco. El BNG quedó reducido a un esqueleto, con encuestas que le auguraban la desaparición. Fue entonces cuando, contra todo pronóstico, comenzó la era de Ana Pontón.
+
+                    <p>
+                        Los primeros pasos del BNG en los años 80 estuvieron condicionados por la estrategia del <strong>boicot institucional y la autoexclusión</strong>. Los diputados electos se negaban sistemáticamente a jurar o prometer la Constitución Española de 1978, lo que les impedía de facto tomar posesión de sus actas parlamentarias. Esta política testimonial reforzaba la mística de la resistencia anticapitalista y soberanista, pero marginaba al Bloque de la incidencia política real en una sociedad gallega que, guiada por el pragmatismo conservador del Partido Popular, valoraba la estabilidad institucional por encima de todo.
                     </p>
-                </section>
-            </div>
 
-            <aside class="lg:col-span-4">
-                <div class="sticky top-24 space-y-8">
-                    <div class="bg-white p-8 rounded-3xl border border-zinc-200 shadow-sm">
-                        <h4 class="sans font-bold text-[10px] uppercase tracking-widest text-emerald-800 mb-6">Hitos de Sangre y Papel</h4>
-                        <ul class="space-y-4">
-                            <li class="border-b border-zinc-50 pb-4">
-                                <span class="block font-bold text-lg">1982: Riazor</span>
-                                <p class="text-xs text-zinc-500">Unión de fuerzas bajo el liderazgo de Bautista Álvarez.</p>
-                            </li>
-                            <li class="border-b border-zinc-50 pb-4">
-                                <span class="block font-bold text-lg">1997: El Sorpasso</span>
-                                <p class="text-xs text-zinc-500">Beiras se convierte en el líder espiritual de Galicia.</p>
-                            </li>
-                            <li class="border-b border-zinc-50 pb-4">
-                                <span class="block font-bold text-lg text-red-700">2012: Amio</span>
-                                <p class="text-xs text-zinc-500">Ruptura traumática. Salida masiva de los sectores moderados.</p>
-                            </li>
-                            <li>
-                                <span class="block font-bold text-lg text-emerald-600">2024: El Techo</span>
-                                <p class="text-xs text-zinc-500">25 diputados. El BNG como "nación electoral".</p>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </aside>
-        </div>
-
-        <section id="ideologia" class="mb-32 py-20 bg-emerald-900 rounded-[3rem] text-white px-10 md:px-20 overflow-hidden relative">
-            <div class="absolute -right-20 -top-20 opacity-10">
-                <svg width="400" height="400" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" stroke="white" stroke-width="1" fill="none"/></svg>
-            </div>
-            <div class="max-w-4xl">
-                <h2 class="text-5xl font-bold mb-12 tracking-tighter italic">¿Qué es realmente el BNG hoy?</h2>
-                <div class="grid md:grid-cols-2 gap-12">
-                    <div class="space-y-6">
-                        <h3 class="sans text-emerald-300 font-bold uppercase tracking-widest text-sm">El Trípode Programático</h3>
-                        <p class="text-lg text-emerald-50 leading-relaxed">
-                            No es solo soberanismo. El BNG moderno es una síntesis de <strong>ecologismo radical</strong> (rechazo frontal a la minería a cielo abierto y celulosas), <strong>feminismo de clase</strong> y un <strong>proteccionismo económico</strong> casi romántico. Defienden que Galicia es una potencia energética que vive en la pobreza energética, una tesis poderosa que resuena en las facturas de la luz de los gallegos.
-                        </p>
-                        <p class="text-lg text-emerald-50 leading-relaxed">
-                            Su defensa del idioma gallego no es solo cultural, es política. Para el Bloque, la lengua es la frontera invisible que protege a la nación de la disolución.
-                        </p>
-                    </div>
-                    <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20">
-                        <h4 class="sans font-bold text-xs mb-4">SUS "LÍNEAS ROJAS"</h4>
-                        <ul class="space-y-4 text-sm">
-                            <li class="flex items-start gap-3">
-                                <span class="text-emerald-400">✔</span>
-                                <span><strong>Tarifa Eléctrica Gallega:</strong> Gestión propia de los recursos naturales.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="text-emerald-400">✔</span>
-                                <span><strong>Banca Pública:</strong> Un pulmón financiero que no dependa de Madrid.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="text-emerald-400">✔</span>
-                                <span><strong>Derecho a Decidir:</strong> Autodeterminación sin complejos en los estatutos.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="critica" class="mb-32">
-            <div class="max-w-5xl mx-auto">
-                <div class="flex items-center gap-4 mb-12">
-                    <div class="h-px flex-1 bg-red-200"></div>
-                    <h2 class="sans font-black text-red-800 uppercase tracking-[0.4em] text-xs px-4 text-center">La Anatomía del Disenso: El Análisis Crítico</h2>
-                    <div class="h-px flex-1 bg-red-200"></div>
+                    <p>
+                        El gran punto de inflexión histórico ocurrió en la década de los 90. El Bloque acometió un giro pragmático decisivo hacia la aceptación pragmática del marco constitucional y estatutario sin renunciar a sus horizontes soberanistas. Liderado por el magnetismo retórico de <strong>Xosé Manuel Beiras</strong>, el nacionalismo gallego vivió una época dorada de penetración en las clases medias urbanas y profesionales de las ciudades de la fachada atlántica (Vigo, Santiago, A Coruña, Pontevedra). El discurso ya no apelaba únicamente al campesinado o al proletariado de la construcción naval, sino a la regeneración ética de Galicia, presentándose como el único antídoto democrático y moderno frente a la red clientelar del "fraguismo" (el régimen del conservador Manuel Fraga Iribarne). Este formidable empuje sociológico culminó en el histórico <strong>"sorpasso" de 1997</strong>, cuando el BNG superó holgadamente al PSdeG-PSOE en votos y escaños, consagrándose como la indiscutible fuerza de vanguardia y referente de la izquierda y el progresismo en Galicia.
+                    </p>
                 </div>
 
-                <div class="grid md:grid-cols-2 gap-16 mb-20">
-                    <div>
-                        <h3 class="text-3xl font-bold mb-6 text-zinc-900">La Paradoja de la "Cara Amable"</h3>
-                        <p class="text-lg text-zinc-600 mb-6 text-justify">
-                            La mayor crítica que recibe el BNG de Ana Pontón es su aparente <strong>esquizofrenia política</strong>. Por un lado, Pontón proyecta una imagen de moderación, sentido común ("sentidiño") y gestión socialdemócrata capaz de atraer al votante del centro-izquierda. Por otro, los <strong>estatutos del partido</strong> y su núcleo duro, la UPG, siguen manteniendo intacta la hoja de ruta hacia la independencia total y la ruptura con el Estado español.
-                        </p>
-                        <div class="side-note mb-6">
-                            "¿Es Pontón un relevo ideológico o simplemente un envoltorio de marketing para una agenda que Galicia no termina de comprar?"
-                        </div>
-                    </div>
-                    <div>
-                        <h3 class="text-3xl font-bold mb-6 text-zinc-900">El Peaje de las Alianzas</h3>
-                        <p class="text-lg text-zinc-600 mb-6 text-justify">
-                            Fuera de Galicia, el BNG es percibido a través de sus socios. Sus alianzas estratégicas con <strong>EH Bildu</strong> y <strong>ERC</strong> en las europeas son su mayor lastre para expandirse hacia el votante moderado. Para muchos, el BNG es el "Caballo de Troya" del independentismo radical en el Noroeste, una imagen que el PP explota con éxito en cada campaña para movilizar el voto del miedo al "modelo catalán".
-                        </p>
-                    </div>
-                </div>
-
-                <div class="critical-gradient rounded-[3rem] p-12 text-white overflow-hidden relative">
-                    <div class="grid md:grid-cols-2 gap-12 relative z-10">
-                        <div class="space-y-8">
-                            <h4 class="text-2xl font-bold italic border-b border-white/10 pb-4">Puntos de Fricción y Debilidad</h4>
-                            <ul class="space-y-6">
-                                <li class="flex gap-4">
-                                    <span class="text-red-500 font-bold text-2xl">01</span>
-                                    <div>
-                                        <span class="block font-bold">Monolingüismo Percibido</span>
-                                        <p class="text-sm text-zinc-400">Su política lingüística es vista por las ciudades como una imposición que ignora la realidad bilingüe de la calle gallega.</p>
-                                    </div>
-                                </li>
-                                <li class="flex gap-4">
-                                    <span class="text-red-500 font-bold text-2xl">02</span>
-                                    <div>
-                                        <span class="block font-bold">Aislamiento Industrial</span>
-                                        <p class="text-sm text-zinc-400">Su rechazo sistemático a grandes proyectos industriales (como Altri o minería) les etiqueta como un partido del "No a todo", peligroso para el crecimiento económico.</p>
-                                    </div>
-                                </li>
-                                <li class="flex gap-4">
-                                    <span class="text-red-500 font-bold text-2xl">03</span>
-                                    <div>
-                                        <span class="block font-bold">La "Sombría" UPG</span>
-                                        <p class="text-zinc-400 text-sm">La falta de pluralidad interna real. Quien no se alinea con la disciplina de la UPG, termina fuera, como se vio en la purga de 2012.</p>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="space-y-8">
-                            <h4 class="text-2xl font-bold italic border-b border-white/10 pb-4">Fortalezas de Hierro</h4>
-                            <ul class="space-y-6">
-                                <li class="flex gap-4">
-                                    <span class="text-emerald-400 font-bold text-2xl">01</span>
-                                    <div>
-                                        <span class="block font-bold">Resiliencia Organizativa</span>
-                                        <p class="text-sm text-zinc-400">Tienen la base militante más fiel y organizada de Galicia. Sus cuadros no fallan.</p>
-                                    </div>
-                                </li>
-                                <li class="flex gap-4">
-                                    <span class="text-emerald-400 font-bold text-2xl">02</span>
-                                    <div>
-                                        <span class="block font-bold">Coherencia Ética</span>
-                                        <p class="text-sm text-zinc-400">Libres de grandes escándalos de corrupción, proyectan una imagen de limpieza que contrasta con los partidos tradicionales.</p>
-                                    </div>
-                                </li>
-                                <li class="flex gap-4">
-                                    <span class="text-emerald-400 font-bold text-2xl">03</span>
-                                    <div>
-                                        <span class="block font-bold">Monopolio de la Identidad</span>
-                                        <p class="text-sm text-zinc-400">Han logrado que "defender Galicia" sea casi sinónimo de votar al BNG en ciertos estratos sociales.</p>
-                                    </div>
-                                </li>
-                            </ul>
+                <!-- Barra lateral histórica -->
+                <div class="lg:col-span-4 space-y-8">
+                    <div class="bg-zinc-50 p-8 rounded-3xl border border-zinc-200">
+                        <h3 class="sans font-bold text-xs uppercase tracking-widest text-zinc-500 mb-6">La Cronología Detallada</h3>
+                        <div class="space-y-6 relative border-l border-zinc-200 pl-4 text-sm">
+                            <div>
+                                <span class="font-bold text-emerald-850 block">1964 — Clandestinidad</span>
+                                <p class="text-zinc-650">Se funda la UPG en Santiago de Compostela. Definición doctrinal de Galicia como colonia interior.</p>
+                            </div>
+                            <div>
+                                <span class="font-bold text-emerald-850 block">1982 — Riazor</span>
+                                <p class="text-zinc-650">Nace el BNG como frente nacionalista. Se asientan las bases de la coalición que integrará distintas corrientes izquierdistas.</p>
+                            </div>
+                            <div>
+                                <span class="font-bold text-emerald-850 block">1989 — Giro Pragmático</span>
+                                <p class="text-zinc-650">El BNG asume el acatamiento de la Constitución. Los diputados entran plenamente en el juego parlamentario.</p>
+                            </div>
+                            <div>
+                                <span class="font-bold text-emerald-850 block">1997 — Hegemonía Progresista</span>
+                                <p class="text-zinc-650">Sorpasso al PSOE en las elecciones autonómicas. Beiras roza la posibilidad del cambio histórico frente a Manuel Fraga.</p>
+                            </div>
+                            <div>
+                                <span class="font-bold text-emerald-850 block">2005 — El "Bipartito"</span>
+                                <p class="text-zinc-650">Entrada en el Gobierno de la Xunta de Galicia en coalición con el PSOE de Touriño. Anxo Quintana asume la Vicepresidencia.</p>
+                            </div>
+                            <div>
+                                <span class="font-bold text-red-800 block">2012 — La Cisma de Amio</span>
+                                <p class="text-zinc-650">Estalla la tensión latente de décadas. Beiras abandona el BNG y funda Anova, dejando al partido al borde de la marginalidad.</p>
+                            </div>
+                            <div>
+                                <span class="font-bold text-emerald-850 block">2024 — El Techo de Pontón</span>
+                                <p class="text-zinc-650">Consolidación absoluta como líder del espacio alternativo al PP con un histórico récord de 25 diputados en el Parlamento de Galicia.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="max-w-3xl mx-auto py-20 border-t border-zinc-100">
-            <h2 class="text-4xl font-bold mb-8 text-center italic">El Dilema del Granito</h2>
-            <p class="text-xl text-zinc-700 leading-relaxed text-justify mb-8">
-                El BNG se encuentra hoy en la cima de su éxito electoral, pero también frente a su mayor abismo. Ha conseguido que Galicia crea en una alternativa, pero aún debe demostrar que esa alternativa no supone un salto al vacío identitario. La pregunta que flota en los despachos de Santiago es sencilla pero devastadora:
-            </p>
-            <p class="text-2xl font-serif italic text-zinc-900 border-l-4 border-emerald-800 pl-8 mb-8">
-                "¿Puede un movimiento nacido para la ruptura gobernar una sociedad que, por encima de todo, ama la estabilidad?"
-            </p>
-            <p class="text-xl text-zinc-700 leading-relaxed text-justify">
-                Galicia no es Cataluña; aquí el nacionalismo es una cuestión de piel, de tierra y de servicios públicos, no solo de banderas. Si el BNG logra domesticar su ala más radical sin perder su alma defensora de lo propio, la Xunta será suya. Si la sombra de la independencia asusta al jubilado de Lugo o al trabajador de Vigo, el Bloque seguirá siendo la eterna "mejor oposición" de Europa.
-            </p>
+        <!-- Liderazgos Históricos y Contemporáneos -->
+        <section id="personajes" class="mb-32 py-24 bg-zinc-900 rounded-[3rem] text-white px-8 md:px-16">
+            <div class="max-w-4xl mx-auto text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 italic">Arquitectos del Poder</h2>
+                <p class="text-zinc-400 font-light text-lg">
+                    Los perfiles, luces y sombras de los líderes que moldearon el nacionalismo gallego moderno desde diferentes concepciones de la estrategia y el mensaje.
+                </p>
+            </div>
+            
+            <div class="character-grid">
+                <!-- Beiras -->
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition duration-300 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-start">
+                            <span class="text-emerald-400 text-[10px] font-bold uppercase tracking-wider sans">El Profeta de la Ruptura</span>
+                            <span class="font-serif text-3xl opacity-20">XB</span>
+                        </div>
+                        <h3 class="text-2xl font-bold">Xosé Manuel Beiras</h3>
+                        <p class="text-sm text-zinc-300 text-justify font-light">
+                            Intelectual de talla europea, economista brillante y orador incendiario. Beiras fue el puente humano que unió el nacionalismo agrario tradicional con las inquietudes de los jóvenes universitarios y las clases medias. Su carisma era inmenso, pero su rechazo innato a la disciplina orgánica del partido y su temperamento volcánico acabaron provocando tanto el mayor auge electoral del BNG en los 90 como la traumática escisión del partido en 2012.
+                        </p>
+                    </div>
+                    <div class="mt-6 border-t border-white/10 pt-4 text-xs text-zinc-400">
+                        <strong>Periodo clave:</strong> 1982 — 2012
+                    </div>
+                </div>
+
+                <!-- Ana Pontón -->
+                <div class="bg-emerald-950/40 border border-emerald-800/50 rounded-3xl p-8 hover:bg-emerald-950/60 transition duration-300 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-start">
+                            <span class="text-emerald-300 text-[10px] font-bold uppercase tracking-wider sans">La Cara Amable y Transversal</span>
+                            <span class="font-serif text-3xl opacity-30">AP</span>
+                        </div>
+                        <h3 class="text-2xl font-bold">Ana Pontón</h3>
+                        <p class="text-sm text-zinc-200 text-justify font-light">
+                            La líder que obró el milagro de la resurrección. Asumió la portavocía nacional en el peor momento de la historia del Bloque, cuando el partido parecía abocado a la irrelevancia electoral y asfixiado por las deudas. Su receta consistió en feminizar el mensaje, modular el tono soberanista hacia posiciones de corte pragmático y socialdemócrata, y centrar el debate político gallego en los servicios públicos, el ecologismo y la sanidad.
+                        </p>
+                    </div>
+                    <div class="mt-6 border-t border-emerald-900 pt-4 text-xs text-emerald-300">
+                        <strong>Periodo clave:</strong> 2016 — Presente
+                    </div>
+                </div>
+
+                <!-- Bautista Álvarez -->
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition duration-300 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-start">
+                            <span class="text-zinc-400 text-[10px] font-bold uppercase tracking-wider sans">El Guardián del Templo</span>
+                            <span class="font-serif text-3xl opacity-20">BA</span>
+                        </div>
+                        <h3 class="text-2xl font-bold">Bautista Álvarez</h3>
+                        <p class="text-sm text-zinc-300 text-justify font-light">
+                            Co-fundador de la UPG y su presidente histórico. Álvarez representó la ortodoxia ideológica inquebrantable, la disciplina leninista del aparato partidista y la mística militante. Frente al carácter impredecible y personalista de Beiras, Bautista era el hombre fuerte en las sombras, encargado de garantizar que las bases doctrinales no se diluyeran en el juego del parlamentarismo burgués.
+                        </p>
+                    </div>
+                    <div class="mt-6 border-t border-white/10 pt-4 text-xs text-zinc-400">
+                        <strong>Periodo clave:</strong> 1964 — 2017 (fallecimiento)
+                    </div>
+                </div>
+
+                <!-- Anxo Quintana -->
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition duration-300 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-start">
+                            <span class="text-zinc-400 text-[10px] font-bold uppercase tracking-wider sans">El Nacionalismo de Gestión</span>
+                            <span class="font-serif text-3xl opacity-20">AQ</span>
+                        </div>
+                        <h3 class="text-2xl font-bold">Anxo Quintana</h3>
+                        <p class="text-sm text-zinc-300 text-justify font-light">
+                            Vicepresidente de la Xunta de Galicia durante la coalición de gobierno con el PSOE (2005-2009). Quintana intentó modelar un "nacionalismo gubernamental" similar al de la Convergència i Unió catalana o el PNV vasco, de carácter pragmático, centrado en el desarrollo de la dependencia social y la negociación de transferencias competenciales con Madrid, aunque su perfil se vio ensombrecido por las duras campañas de la oposición del PP.
+                        </p>
+                    </div>
+                    <div class="mt-6 border-t border-white/10 pt-4 text-xs text-zinc-400">
+                        <strong>Periodo clave:</strong> 2003 — 2009
+                    </div>
+                </div>
+
+                <!-- Lores -->
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition duration-300 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-start">
+                            <span class="text-zinc-400 text-[10px] font-bold uppercase tracking-wider sans">El Bastión Municipal</span>
+                            <span class="font-serif text-3xl opacity-20">ML</span>
+                        </div>
+                        <h3 class="text-2xl font-bold">M. Anxo Fernández Lores</h3>
+                        <p class="text-sm text-zinc-300 text-justify font-light">
+                            Alcalde de Pontevedra de forma ininterrumpida desde 1999. Lores representa el "modelo municipal" del BNG: la demostración práctica de que el nacionalismo puede gobernar ciudades complejas con éxito. Convirtió a Pontevedra en un referente mundial de peatonalización, ecología urbana y calidad de vida, ganando premios internacionales y ofreciendo al BNG un valioso laboratorio de credibilidad de gestión.
+                        </p>
+                    </div>
+                    <div class="mt-6 border-t border-white/10 pt-4 text-xs text-zinc-400">
+                        <strong>Periodo clave:</strong> 1999 — Presente
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ideario y Tensión Doctrinaria -->
+        <section id="debates" class="mb-32">
+            <h2 class="sans text-xs font-bold uppercase tracking-[0.5em] text-emerald-700 mb-12">Capítulo II: Ideología, Debates Internos y la "Xunta de Dos Cabezas"</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-16 text-lg text-zinc-800 text-justify">
+                <div class="space-y-6">
+                    <h3 class="text-3xl font-bold text-zinc-900 font-serif">El Laboratorio del "Bipartito" y la Caída de 2009</h3>
+                    <p>
+                        El acceso al poder ejecutivo real en la Xunta de Galicia en el año 2005 supuso un baño de realidad para los cuadros del BNG. Bajo la presidencia del socialista Emilio Pérez Touriño y con Anxo Quintana como Vicepresidente único, el ejecutivo se convirtió en un difícil ecosistema marcado por las tensiones competenciales. Se le conoció popularmente como el <strong>"gobierno de dos cabezas"</strong>, debido a que las áreas de gestión del PSOE y del BNG funcionaban a menudo como compartimentos estancos con escasa coordinación.
+                    </p>
+                    <p>
+                        A pesar de la puesta en marcha de pioneras políticas en el ámbito social —como la creación de la red de escuelas infantiles públicas de Galicia (*Galescolas*) o los servicios de atención a la dependencia—, el BNG sufrió un tremendo desgaste político. Las feroces campañas mediáticas de la oposición conservadora de un joven y ambicioso Alberto Núñez Feijóo desgastaron su credibilidad. Se les acusó de un excesivo afán por la burocratización y de un supuesto sectarismo lingüístico. La inesperada pérdida de la mayoría absoluta en el año 2009 apartó al nacionalismo del gobierno gallego y abrió la caja de los truenos de los reproches y debates doctrinales que culminarían en la catástrofe orgánica de la asamblea de 2012.
+                    </p>
+                </div>
+
+                <div class="space-y-6">
+                    <h3 class="text-3xl font-bold text-zinc-900 font-serif">La Tensión Ideológica Permanente: Soberanía vs. Gestión</h3>
+                    <p>
+                        La gran paradoja del Bloque radica en la coexistencia en su seno de dos almas que empujan en direcciones opuestas. Por un lado, la <strong>corriente doctrinal soberanista radical</strong>, cuyo núcleo es la UPG, mantiene en sus documentos de base la autodeterminación irrenunciable, el cuestionamiento activo del régimen monárquico del 78 y una visión nítida de ruptura estatal. Desde su punto de vista, el nacionalismo debe mantener la tensión ideológica limpia de cualquier compromiso que desdibuje el objetivo de la soberanía gallega.
+                    </p>
+                    <p>
+                        Por otro lado, la <strong>corriente pragmática e institucional</strong> aboga por priorizar la gestión directa, las reformas progresistas de corte socialdemócrata y el realismo político en el día a día. Sostienen que, dada la naturaleza mayoritariamente moderada del electorado gallego, la única forma viable de alcanzar el gobierno de la Xunta es atrayendo a ese votante de centro-izquierda no nacionalista que busca simplemente una alternativa eficiente de gestión, servicios públicos fuertes y un rechazo al centralismo madrileño sin derivar hacia rupturas territoriales traumáticas.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Recuadro Especial: Prestige y Nunca Máis -->
+            <div class="mt-16 bg-zinc-50 border border-zinc-200 p-12 rounded-[2rem]">
+                <div class="max-w-4xl mx-auto">
+                    <h4 class="text-3xl font-bold text-emerald-900 mb-6 font-serif">El Impacto de la Marea Negra del "Prestige" (2002)</h4>
+                    <p class="text-zinc-700 text-lg text-justify mb-6">
+                        El hundimiento del petrolero *Prestige* en noviembre de 2002 frente a las costas gallegas fue un suceso catalizador que reconfiguró por completo el panorama de la sociedad civil de la comunidad autónoma. La nefasta gestión de las administraciones central y autonómica desató una inmensa marea de indignación popular que cristalizó en la creación de la plataforma ciudadana e histórica <strong>"Nunca Máis"</strong>. Aunque formalmente transversal y apolítica, el BNG se volcó con todos sus recursos humanos y logísticos en dar soporte al movimiento.
+                    </p>
+                    <p class="text-zinc-700 text-lg text-justify">
+                        *Nunca Máis* logró por primera vez en Galicia una confluencia de masas sin precedentes: pescadores, mariscadoras, intelectuales, ecologistas y jóvenes urbanos marcharon en las mayores manifestaciones que se recuerdan en Santiago de Compostela y Madrid. Esta politización del descontento sentó las bases emocionales y discursivas que permitieron al BNG el acceso a la Xunta de Galicia en 2005, demostrando que la defensa del medio ambiente y del territorio estaba indisolublemente unida a la necesidad de soberanía y autogobierno.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Luces y Sombras de la Historia del Bloque -->
+        <section id="momentos" class="mb-32">
+            <h2 class="sans text-xs font-bold uppercase tracking-[0.5em] text-center text-zinc-500 mb-16">Análisis de Desempeño: Los Puntos de Flexión Históricos</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Mejores Momentos -->
+                <div class="space-y-8">
+                    <h3 class="text-3xl font-bold text-emerald-900 border-b border-emerald-100 pb-4">Los Picos de Poder</h3>
+                    
+                    <div class="moment-card p-6 rounded-xl">
+                        <h4 class="font-bold text-xl text-zinc-900 mb-2">1. El Sorpasso de 1997</h4>
+                        <p class="text-zinc-650 text-sm leading-relaxed text-justify">
+                            En un resultado sin precedentes, Xosé Manuel Beiras lideró al Bloque hasta el $24,8\%$ de los votos populares, logrando 18 diputados y superando ampliamente al Partido Socialista de Galicia. El nacionalismo se coronó como la verdadera alternativa al conservadurismo gallego, rompiendo la tesis del bipartidismo estatal.
+                        </p>
+                    </div>
+
+                    <div class="moment-card p-6 rounded-xl">
+                        <h4 class="font-bold text-xl text-zinc-900 mb-2">2. El Poder Ejecutivo (2005)</h4>
+                        <p class="text-zinc-650 text-sm leading-relaxed text-justify">
+                            Pese a no igualar el resultado de 1997 en porcentaje, la suma de las fuerzas de izquierda desbancó al eterno Manuel Fraga de la presidencia. El BNG gobernó durante cuatro años, demostrando su capacidad de gestión presupuestaria real y creando infraestructuras que han perdurado hasta hoy.
+                        </p>
+                    </div>
+
+                    <div class="moment-card p-6 rounded-xl">
+                        <h4 class="font-bold text-xl text-zinc-900 mb-2">3. La Nueva Primavera de 2024</h4>
+                        <p class="text-zinc-650 text-sm leading-relaxed text-justify">
+                            Bajo la atenta dirección de Ana Pontón, el BNG rozó la asombrosa cifra del $31,5\%$ de los sufragios, sumando 25 escaños y ganando con solvencia en las grandes aglomeraciones urbanas como Vigo. El nacionalismo logró capitalizar el descontento de toda la izquierda, canibalizando casi por completo el espacio de los socialistas y de la izquierda confederal (Sumar/Podemos).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Peores Momentos -->
+                <div class="space-y-8">
+                    <h3 class="text-3xl font-bold text-red-900 border-b border-red-100 pb-4">Las Horas Sombrías</h3>
+                    
+                    <div class="moment-card p-6 rounded-xl border-l-red-250">
+                        <h4 class="font-bold text-xl text-zinc-900 mb-2">1. El Trauma Colectivo de Amio (2012)</h4>
+                        <p class="text-zinc-650 text-sm leading-relaxed text-justify">
+                            La XIII Asamblea Nacional del BNG, celebrada en el pabellón multiusos de Amio (Santiago de Compostela), culminó en una dolorosa y sangrienta ruptura interna. Las profundas diferencias estratégicas con el sector mayoritario y férreo de la UPG provocaron el abandono de la formación del sector "irmandiño" de Beiras y de la corriente socialdemócrata "Máis Galiza". El Bloque se partió literalmente en dos de la noche a la mañana.
+                        </p>
+                    </div>
+
+                    <div class="moment-card p-6 rounded-xl border-l-red-250">
+                        <h4 class="font-bold text-xl text-zinc-900 mb-2">2. El Fenómeno de las "Mareas" y la Irrelevancia (2012-2016)</h4>
+                        <p class="text-zinc-650 text-sm leading-relaxed text-justify">
+                            Tras la escisión de Amio, la irrupción en toda España de Podemos y su alianza en Galicia con Beiras bajo las marcas de *Alternativa Galega de Esquerda (AGE)* primero, y *En Marea* después, arrinconó de manera dramática al BNG. El Bloque fue visto por muchos votantes como una sigla arcaica y asfixiada por el sectarismo, llegando al suelo de 6 escaños autonómicos en 2016. La disolución del partido era un escenario real en los mentideros de la prensa.
+                        </p>
+                    </div>
+
+                    <div class="moment-card p-6 rounded-xl border-l-red-250">
+                        <h4 class="font-bold text-xl text-zinc-900 mb-2">3. La Falta de Implantación en la Galicia Rural e Interior</h4>
+                        <p class="text-zinc-650 text-sm leading-relaxed text-justify">
+                            A pesar de sus arrolladores e históricos éxitos en la franja atlántica de la comunidad, el BNG sigue adoleciendo de una importante y estructural debilidad electoral en las provincias de Lugo y Ourense. En el interior gallego, marcado por un profundo envejecimiento poblacional y la inercia de las redes de poder territoriales del Partido Popular, el discurso del Bloque sigue encontrando enormes dificultades para calar en el electorado, lo que frena sus aspiraciones de conquistar la presidencia de la Xunta.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusión -->
+        <section id="conclusion" class="max-w-4xl mx-auto py-24 border-t-4 border-zinc-900 text-center">
+            <h2 class="text-5xl font-black mb-12 italic">Veredicto y Perspectivas de Futuro</h2>
+            
+            <div class="space-y-8 text-2xl leading-relaxed text-zinc-700 font-light text-justify">
+                <p>
+                    El BNG constituye un caso de supervivencia sociopolítica digno de estudio en el marco de la política comparada del sur de Europa. Tras haber rozado el colapso organizativo y de representación en 2012, el partido ha sabido reinventarse bajo el liderazgo pragmático de Ana Pontón. Sin embargo, su éxito actual radica en un precario equilibrio: el Bloque no ha modificado sustancialmente sus estatutos ni su marco ideológico irrenunciable, sino que ha **reconfigurado de manera exitosa su estética, su lenguaje y sus prioridades ante el electorado**.
+                </p>
+                
+                <p class="font-serif italic text-zinc-900 text-center text-3xl my-12">
+                    "Hoy, el Bloque no pide permiso para ser gallego; ofrece a Galicia el permiso para ser ella misma."
+                </p>
+                
+                <p>
+                    Las perspectivas de futuro del BNG dependen críticamente de su capacidad para resolver un dilema de largo plazo: **cómo seducir a la inmensa mayoría social de la Galicia moderada** (que prioriza la estabilidad de los servicios públicos, las pensiones y el sector pesquero y agrícola) sin defraudar ni fracturar a su militancia fundacional e histórica más dogmática, representada por el aparato interno de la UPG. De la resolución de esta sutil tensión dependerá si el BNG asume en las próximas décadas la dirección definitiva de la Xunta de Galicia o si se mantendrá como el eterno e histórico guardián del descontento progresista periférico.
+                </p>
+            </div>
+            
+            <div class="mt-20 flex justify-center gap-2">
+                <div class="w-2 h-2 bg-zinc-300 rounded-full"></div>
+                <div class="w-2 h-2 bg-zinc-300 rounded-full"></div>
+                <div class="w-2 h-2 bg-zinc-300 rounded-full"></div>
+            </div>
         </section>
 
     </main>
 
-    <footer class="bg-zinc-950 text-zinc-500 py-24 px-6">
+    <!-- Footer -->
+    <footer class="bg-zinc-950 text-zinc-500 py-24 px-6 border-t border-white/5">
         <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12">
-            <div class="col-span-2">
-                <span class="sans font-black text-2xl text-white tracking-tighter uppercase italic mb-6 block"></span>
-                <p class="text-xs leading-loose max-w-md">
-                    
+            <div class="col-span-2 space-y-4">
+                <span class="sans font-black text-2xl text-white tracking-widest uppercase italic block">Crónicas de Poder</span>
+                <p class="text-xs leading-relaxed max-w-md">
+                    Dossier de investigación e historia política contemporánea del nacionalismo y los movimientos de emancipación en la península ibérica.
                 </p>
             </div>
             <div>
-                <h5 class="sans font-bold text-white text-[10px] uppercase tracking-[0.3em] mb-6">Metodología</h5>
+                <h5 class="sans font-bold text-white text-[10px] uppercase tracking-[0.3em] mb-6">Metodología de Análisis</h5>
                 <ul class="text-[10px] space-y-2 uppercase tracking-widest">
-                    <li>Análisis de Estatutos Históricos</li>
-                    <li>Evolución de Datos IGE/CIS</li>
-                    <li>Entrevistas a Ex-Militantes</li>
-                    <li>Hemeroteca de Amio 2012</li>
+                    <li>Análisis de los estatutos históricos de la UPG</li>
+                    <li>Evolución de Datos Electorales del IGE/CIS</li>
+                    <li>Estudio de las consecuencias de la Asamblea de Amio</li>
+                    <li>Sistematización de los resultados electorales de 1982 a 2024</li>
                 </ul>
             </div>
             <div class="flex flex-col justify-end items-end">
                 <span class="text-7xl font-black text-white/5 leading-none">EOF.</span>
-                <p class="sans text-[8px] uppercase tracking-[0.5em] mt-4">© 2024 Crónicas de Poder</p>
+                <p class="sans text-[8px] uppercase tracking-[0.5em] mt-4">© 2024 Archivo Crónicas de Poder</p>
             </div>
         </div>
     </footer>
 
     <script>
-        // Animaciones simples al hacer scroll
+        // Animaciones de entrada simples mediante Intersection Observer
+        const observerOptions = { threshold: 0.05 };
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('animate-slide');
+                    entry.target.classList.add('animate-fade');
                 }
             });
-        }, { threshold: 0.1 });
+        }, observerOptions);
 
-        document.querySelectorAll('section').forEach(section => observer.observe(section));
+        document.querySelectorAll('section, h1, .moment-card').forEach(el => observer.observe(el));
     </script>
 </body>
 </html>
